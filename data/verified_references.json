@@ -1,0 +1,240 @@
+{
+  "metadata": {
+    "topic": "Loop Quantum Gravity Kantowski-Sachs Black Hole Cosmogenesis",
+    "verified_date": "2026-12-15",
+    "total_references": 12,
+    "verification_method": "Direct web verification against arXiv, APS, IOP, World Scientific, A&A, and Elsevier bibliographic records"
+  },
+  "references": [
+    {
+      "id": 1,
+      "cite_key": "Ashtekar2006",
+      "title": "Quantum geometry and the Schwarzschild singularity",
+      "authors": [
+        "Abhay Ashtekar",
+        "Martin Bojowald"
+      ],
+      "journal": "Classical and Quantum Gravity",
+      "journal_abbrev": "Class. Quantum Grav.",
+      "volume": "23",
+      "issue": "2",
+      "pages_or_article": "391-411",
+      "year": 2006,
+      "arxiv_id": "gr-qc/0509075",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1088/0264-9381/23/2/008",
+      "bibtex": "@article{Ashtekar2006,\n  author        = {Ashtekar, Abhay and Bojowald, Martin},\n  title         = {{Quantum geometry and the Schwarzschild singularity}},\n  journal       = {Class. Quantum Grav.},\n  volume        = {23},\n  number        = {2},\n  pages         = {391--411},\n  year          = {2006},\n  doi           = {10.1088/0264-9381/23/2/008},\n  eprint        = {gr-qc/0509075},\n  archivePrefix = {arXiv}\n}"
+    },
+    {
+      "id": 2,
+      "cite_key": "Chiou2008",
+      "title": "Phenomenological loop quantum geometry of the Schwarzschild black hole",
+      "authors": [
+        "Dah-Wei Chiou"
+      ],
+      "journal": "Physical Review D",
+      "journal_abbrev": "Phys. Rev. D",
+      "volume": "78",
+      "issue": null,
+      "pages_or_article": "064040",
+      "year": 2008,
+      "arxiv_id": "0807.0665",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1103/PhysRevD.78.064040",
+      "bibtex": "@article{Chiou2008,\n  author        = {Chiou, Dah-Wei},\n  title         = {{Phenomenological loop quantum geometry of the Schwarzschild black hole}},\n  journal       = {Phys. Rev. D},\n  volume        = {78},\n  pages         = {064040},\n  year          = {2008},\n  doi           = {10.1103/PhysRevD.78.064040},\n  eprint        = {0807.0665},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 3,
+      "cite_key": "Joe2015",
+      "title": "Kantowski-Sachs spacetime in loop quantum cosmology: bounds on expansion and shear scalars and the viability of quantization prescriptions",
+      "authors": [
+        "Anton Joe",
+        "Parampreet Singh"
+      ],
+      "journal": "Classical and Quantum Gravity",
+      "journal_abbrev": "Class. Quantum Grav.",
+      "volume": "32",
+      "issue": "1",
+      "pages_or_article": "015009",
+      "year": 2015,
+      "arxiv_id": "1407.2428",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1088/0264-9381/32/1/015009",
+      "bibtex": "@article{Joe2015,\n  author        = {Joe, Anton and Singh, Parampreet},\n  title         = {{Kantowski-Sachs spacetime in loop quantum cosmology: bounds on expansion and shear scalars and the viability of quantization prescriptions}},\n  journal       = {Class. Quantum Grav.},\n  volume        = {32},\n  number        = {1},\n  pages         = {015009},\n  year          = {2015},\n  doi           = {10.1088/0264-9381/32/1/015009},\n  eprint        = {1407.2428},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 4,
+      "cite_key": "Corichi2016",
+      "title": "Loop quantization of the Schwarzschild interior revisited",
+      "authors": [
+        "Alejandro Corichi",
+        "Parampreet Singh"
+      ],
+      "journal": "Classical and Quantum Gravity",
+      "journal_abbrev": "Class. Quantum Grav.",
+      "volume": "33",
+      "issue": "5",
+      "pages_or_article": "055006",
+      "year": 2016,
+      "arxiv_id": "1506.08015",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1088/0264-9381/33/5/055006",
+      "bibtex": "@article{Corichi2016,\n  author        = {Corichi, Alejandro and Singh, Parampreet},\n  title         = {{Loop quantization of the Schwarzschild interior revisited}},\n  journal       = {Class. Quantum Grav.},\n  volume        = {33},\n  number        = {5},\n  pages         = {055006},\n  year          = {2016},\n  doi           = {10.1088/0264-9381/33/5/055006},\n  eprint        = {1506.08015},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 5,
+      "cite_key": "Ashtekar2018PRL",
+      "title": "Quantum Transfiguration of Kruskal Black Holes",
+      "authors": [
+        "Abhay Ashtekar",
+        "Javier Olmedo",
+        "Parampreet Singh"
+      ],
+      "journal": "Physical Review Letters",
+      "journal_abbrev": "Phys. Rev. Lett.",
+      "volume": "121",
+      "issue": "24",
+      "pages_or_article": "241301",
+      "year": 2018,
+      "arxiv_id": "1806.00648",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1103/PhysRevLett.121.241301",
+      "bibtex": "@article{Ashtekar2018PRL,\n  author        = {Ashtekar, Abhay and Olmedo, Javier and Singh, Parampreet},\n  title         = {{Quantum Transfiguration of Kruskal Black Holes}},\n  journal       = {Phys. Rev. Lett.},\n  volume        = {121},\n  number        = {24},\n  pages         = {241301},\n  year          = {2018},\n  doi           = {10.1103/PhysRevLett.121.241301},\n  eprint        = {1806.00648},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 6,
+      "cite_key": "Ashtekar2018PRD",
+      "title": "Quantum extension of the Kruskal spacetime",
+      "authors": [
+        "Abhay Ashtekar",
+        "Javier Olmedo",
+        "Parampreet Singh"
+      ],
+      "journal": "Physical Review D",
+      "journal_abbrev": "Phys. Rev. D",
+      "volume": "98",
+      "issue": "12",
+      "pages_or_article": "126003",
+      "year": 2018,
+      "arxiv_id": "1806.02406",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1103/PhysRevD.98.126003",
+      "bibtex": "@article{Ashtekar2018PRD,\n  author        = {Ashtekar, Abhay and Olmedo, Javier and Singh, Parampreet},\n  title         = {{Quantum extension of the Kruskal spacetime}},\n  journal       = {Phys. Rev. D},\n  volume        = {98},\n  number        = {12},\n  pages         = {126003},\n  year          = {2018},\n  doi           = {10.1103/PhysRevD.98.126003},\n  eprint        = {1806.02406},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 7,
+      "cite_key": "Rovelli2014",
+      "title": "Planck stars",
+      "authors": [
+        "Carlo Rovelli",
+        "Francesca Vidotto"
+      ],
+      "journal": "International Journal of Modern Physics D",
+      "journal_abbrev": "Int. J. Mod. Phys. D",
+      "volume": "23",
+      "issue": "12",
+      "pages_or_article": "1442026",
+      "year": 2014,
+      "arxiv_id": "1401.6562",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1142/S0218271814420267",
+      "bibtex": "@article{Rovelli2014,\n  author        = {Rovelli, Carlo and Vidotto, Francesca},\n  title         = {{Planck stars}},\n  journal       = {Int. J. Mod. Phys. D},\n  volume        = {23},\n  number        = {12},\n  pages         = {1442026},\n  year          = {2014},\n  doi           = {10.1142/S0218271814420267},\n  eprint        = {1401.6562},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 8,
+      "cite_key": "Starobinsky1980",
+      "title": "A new type of isotropic cosmological models without singularity",
+      "authors": [
+        "A. A. Starobinsky"
+      ],
+      "journal": "Physics Letters B",
+      "journal_abbrev": "Phys. Lett. B",
+      "volume": "91",
+      "issue": "1",
+      "pages_or_article": "99-102",
+      "year": 1980,
+      "arxiv_id": null,
+      "arxiv_primary_class": null,
+      "doi": "10.1016/0370-2693(80)90670-X",
+      "bibtex": "@article{Starobinsky1980,\n  author  = {Starobinsky, A. A.},\n  title   = {{A new type of isotropic cosmological models without singularity}},\n  journal = {Phys. Lett. B},\n  volume  = {91},\n  number  = {1},\n  pages   = {99--102},\n  year    = {1980},\n  doi     = {10.1016/0370-2693(80)90670-X}\n}"
+    },
+    {
+      "id": 9,
+      "cite_key": "Agullo2013",
+      "title": "The pre-inflationary dynamics of loop quantum cosmology: Confronting quantum gravity with observations",
+      "authors": [
+        "Ivan Agullo",
+        "Abhay Ashtekar",
+        "William Nelson"
+      ],
+      "journal": "Classical and Quantum Gravity",
+      "journal_abbrev": "Class. Quantum Grav.",
+      "volume": "30",
+      "issue": "8",
+      "pages_or_article": "085014",
+      "year": 2013,
+      "arxiv_id": "1302.0254",
+      "arxiv_primary_class": "gr-qc",
+      "doi": "10.1088/0264-9381/30/8/085014",
+      "bibtex": "@article{Agullo2013,\n  author        = {Agullo, Ivan and Ashtekar, Abhay and Nelson, William},\n  title         = {{The pre-inflationary dynamics of loop quantum cosmology: Confronting quantum gravity with observations}},\n  journal       = {Class. Quantum Grav.},\n  volume        = {30},\n  number        = {8},\n  pages         = {085014},\n  year          = {2013},\n  doi           = {10.1088/0264-9381/30/8/085014},\n  eprint        = {1302.0254},\n  archivePrefix = {arXiv},\n  primaryClass  = {gr-qc}\n}"
+    },
+    {
+      "id": 10,
+      "cite_key": "Planck2018VI",
+      "title": "Planck 2018 results. VI. Cosmological parameters",
+      "authors": [
+        "Planck Collaboration",
+        "N. Aghanim",
+        "et al."
+      ],
+      "journal": "Astronomy & Astrophysics",
+      "journal_abbrev": "Astron. Astrophys.",
+      "volume": "641",
+      "issue": null,
+      "pages_or_article": "A6",
+      "year": 2020,
+      "arxiv_id": "1807.06209",
+      "arxiv_primary_class": "astro-ph.CO",
+      "doi": "10.1051/0004-6361/201833910",
+      "bibtex": "@article{Planck2018VI,\n  author        = {{Planck Collaboration} and Aghanim, N. and others},\n  title         = {{Planck 2018 results. VI. Cosmological parameters}},\n  journal       = {Astron. Astrophys.},\n  volume        = {641},\n  pages         = {A6},\n  year          = {2020},\n  doi           = {10.1051/0004-6361/201833910},\n  eprint        = {1807.06209},\n  archivePrefix = {arXiv},\n  primaryClass  = {astro-ph.CO}\n}"
+    },
+    {
+      "id": 11,
+      "cite_key": "Planck2018X",
+      "title": "Planck 2018 results. X. Constraints on inflation",
+      "authors": [
+        "Planck Collaboration",
+        "Y. Akrami",
+        "et al."
+      ],
+      "journal": "Astronomy & Astrophysics",
+      "journal_abbrev": "Astron. Astrophys.",
+      "volume": "641",
+      "issue": null,
+      "pages_or_article": "A10",
+      "year": 2020,
+      "arxiv_id": "1807.06211",
+      "arxiv_primary_class": "astro-ph.CO",
+      "doi": "10.1051/0004-6361/201833887",
+      "bibtex": "@article{Planck2018X,\n  author        = {{Planck Collaboration} and Akrami, Y. and others},\n  title         = {{Planck 2018 results. X. Constraints on inflation}},\n  journal       = {Astron. Astrophys.},\n  volume        = {641},\n  pages         = {A10},\n  year          = {2020},\n  doi           = {10.1051/0004-6361/201833887},\n  eprint        = {1807.06211},\n  archivePrefix = {arXiv},\n  primaryClass  = {astro-ph.CO}\n}"
+    },
+    {
+      "id": 12,
+      "cite_key": "Smolin1992",
+      "title": "Did the universe evolve?",
+      "authors": [
+        "Lee Smolin"
+      ],
+      "journal": "Classical and Quantum Gravity",
+      "journal_abbrev": "Class. Quantum Grav.",
+      "volume": "9",
+      "issue": "1",
+      "pages_or_article": "173-191",
+      "year": 1992,
+      "arxiv_id": null,
+      "arxiv_primary_class": null,
+      "doi": "10.1088/0264-9381/9/1/016",
+      "bibtex": "@article{Smolin1992,\n  author  = {Smolin, Lee},\n  title   = {{Did the universe evolve?}},\n  journal = {Class. Quantum Grav.},\n  volume  = {9},\n  number  = {1},\n  pages   = {173--191},\n  year    = {1992},\n  doi     = {10.1088/0264-9381/9/1/016}\n}"
+    }
+  ]
+}

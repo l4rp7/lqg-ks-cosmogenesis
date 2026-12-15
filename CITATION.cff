@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or preprint, please cite it as below."
+title: "Prescription-Dependent Isotropization and Late-Time Breakdown in Inflaton-Coupled Loop Quantum Kantowski-Sachs Cosmogenesis"
+version: "1.0.0"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Bendkule"
+    given-names: "Shlok"
+    orcid: "https://orcid.org/0009-0004-8376-4387"
+repository-code: "https://github.com/l4rp7/lqg-ks-cosmogenesis"
+license: "MIT"

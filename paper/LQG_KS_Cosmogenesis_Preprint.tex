@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+
+\definecolor{primary}{RGB}{22, 62, 110}
+\definecolor{slate}{RGB}{70, 82, 98}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={Prescription-Dependent Isotropization and Late-Time Breakdown in Inflaton-Coupled Loop Quantum Kantowski-Sachs Cosmogenesis},
+  pdfauthor={Shlok B. Bendkule}
+}
+
+\setlength{\parskip}{5.5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textit{LQG Kantowski--Sachs Cosmogenesis: $\bar{\mu}$ vs. Constant-$\delta$ Dynamics}}
+\fancyhead[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\takeaway}[2]{%
+  \vspace{5pt}\noindent\colorbox{primary!7}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1:}\hspace{0.4em}#2\vspace{3pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\title{\vspace{-1.2em}\textbf{\Large Prescription-Dependent Isotropization and Late-Time Breakdown in Inflaton-Coupled Loop Quantum Kantowski--Sachs Cosmogenesis}}
+\author{\textbf{Shlok B. Bendkule}\\[0.25em]\small Independent Computational Cosmology Study}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Loop Quantum Gravity (LQG) resolves the classical spacelike singularity inside a Schwarzschild black hole by replacing it with a non-singular quantum bounce in the homogeneous, anisotropic Kantowski--Sachs ($\mathbb{R} \times S^2$) interior. While vacuum loop-quantized interiors bounce into an anisotropic white-hole geometry, coupling a minimally coupled inflaton field opens the possibility of local Friedmann--Lema\^{i}tre--Robertson--Walker (FLRW) emergence—a concrete realization of black-hole cosmogenesis. Here we perform a high-precision numerical comparison of two LQG polymerization prescriptions in an inflaton-coupled Kantowski--Sachs spacetime with a Starobinsky ($R^2$) plateau potential: the phase-space-dependent improved-dynamics ($\bar{\mu}$) scheme and a bounce-matched trajectory-constant ($\mu_0$/AOS-like) scheme. Using exact analytic Hamilton's equations verified to $< 2.4 \times 10^{-10}$ against finite differences and integrated with eighth-order Dormand--Prince (\texttt{DOP853}) conserving the Hamiltonian constraint to $|C_H|/H_{\phi,\max} \le 5.7 \times 10^{-14}$ ($\bar{\mu}$) and $\le 6.6 \times 10^{-11}$ (constant-$\delta$), we uncover a sharp dynamical dichotomy. In the $\bar{\mu}$-scheme, a fiducial bounce with shear shift $\Delta(\delta b)_0 = 0.35\text{ rad}$ and $\phi_0 = -6.8\,M_{\mathrm{Pl}}$ drives dimensionless shear $\sigma^2/(3H^2)$ from $\mathcal{O}(1)$ down to $5.68 \times 10^{-32}$ and 2-sphere curvature $|\Omega_K|$ down to $4.94 \times 10^{-67}$ across $N_{\mathrm{inf}} = 72.94$ e-folds of Starobinsky inflation. By contrast, trajectory-constant polymerization suffers holonomy re-entry ($\delta_b b \to \pi/2$) at $t \approx 7.68 \times 10^6\,t_{\mathrm{Pl}}$, triggering late-time quantum oscillations, shear rebound ($\sigma^2/(3H^2) \to 0.392$), and a premature inflationary cutoff at $N_{\mathrm{inf}} \approx 8.6$--$8.9$ e-folds across the entire shear range. Solving the exact Mukhanov--Sasaki scalar and tensor mode equations for 37 wavenumbers on the post-isotropization $\bar{\mu}$ background at $N_* = 55$ yields $A_s = 2.100 \times 10^{-9}$, $n_s = 0.9649$, $\alpha_s = -6.21 \times 10^{-4}$, and $r = 0.00355$, in full agreement with Planck 2018 constraints.
+\end{abstract}
+
+\section{Introduction}
+Classical general relativity predicts that gravitational collapse inside a Schwarzschild event horizon terminates at a spacelike singularity where spacetime curvature invariants diverge. Loop Quantum Gravity (LQG) addresses this breakdown through discrete quantum geometry: replacing connection components with $\mathrm{SU}(2)$ holonomies along finite edges bounded by the minimum area eigenvalue $\Delta = 4\sqrt{3}\pi\gamma\ell_{\mathrm{Pl}}^2$ resolves the singularity into a smooth quantum bounce \cite{Ashtekar2006,Chiou2008,Rovelli2014}. Because the Schwarzschild interior is isometric to a spatially homogeneous, anisotropic Kantowski--Sachs cosmology with spatial topology $\mathbb{R} \times S^2$, techniques from Loop Quantum Cosmology (LQC) apply directly to the black hole interior \cite{Joe2015,Corichi2016,Ashtekar2018PRL,Ashtekar2018PRD}.
+
+A recurring hypothesis in quantum cosmology—dating back to cosmological natural selection \cite{Smolin1992}—proposes that the bounce inside a black hole can seed a new expanding universe. However, two physical subtleties are often conflated in heuristic treatments:
+\begin{enumerate}
+  \item \textbf{Vacuum interiors do not isotropize into FLRW:} In a pure vacuum Schwarzschild interior ($\rho = 0$), the LQG bounce is driven solely by Weyl curvature and anisotropic shear, transitioning into an anisotropic white-hole interior that retains $\mathbb{R} \times S^2$ geometry \cite{Corichi2016,Ashtekar2018PRL}. Generating a flat, isotropic post-bounce patch requires coupling an inflationary matter sector directly to the Kantowski--Sachs Hamiltonian.
+  \item \textbf{Polymerization prescriptions diverge during exponential expansion:} While trajectory-constant polymerization parameters ($\delta_b, \delta_c = \mathrm{const}$ along a given solution) eliminate large quantum effects at the horizon in \emph{vacuum} black holes \cite{Ashtekar2018PRL,Ashtekar2018PRD}, their behavior when coupled to an inflaton that drives exponential triad growth ($p_b, p_c \propto e^{2N}$) is fundamentally different from the phase-space-dependent $\bar{\mu}$-scheme \cite{Joe2015}.
+\end{enumerate}
+
+In this work, we construct a self-contained, verified computational engine for the inflaton-coupled Kantowski--Sachs effective Hamiltonian and systematically compare the $\bar{\mu}$-scheme against a bounce-matched constant-$\delta$ prescription under a Starobinsky ($R^2$) plateau potential \cite{Starobinsky1980}. We map the two-dimensional $(\Delta(\delta b)_0, \phi_0)$ phase space for achieving $N_{\mathrm{inf}} \ge 60$ e-folds of local isotropization, and compute the exact post-isotropization Mukhanov--Sasaki scalar and tensor spectra against Planck 2018 data \cite{Agullo2013,Planck2018VI,Planck2018X}.
+
+\section{Effective Hamiltonian Formalism}
+We work in Planck units ($G = \hbar = c = 1$), where the reduced Planck mass is $M_{\mathrm{Pl}} = (8\pi G)^{-1/2} = 0.199471$, the Barbero--Immirzi parameter is $\gamma = 0.237532957$, the LQG area gap is $\Delta = 4\sqrt{3}\pi\gamma = 5.170046$, and the isotropic LQC critical energy density is $\rho_c = \frac{3}{8\pi G \gamma^2 \Delta} = 0.409203$.
+
+\subsection{Kantowski--Sachs Geometry and Phase Space}
+The spatially homogeneous Kantowski--Sachs metric on $\mathbb{R} \times S^2$ with lapse $N = 1$ (proper time $t$) is
+\begin{equation}
+  ds^2 = -dt^2 + a_x(t)^2\,dx^2 + a_\theta(t)^2\,(d\theta^2 + \sin^2\theta\,d\varphi^2),
+  \label{eq:ks_metric}
+\end{equation}
+where the directional scale factors are expressed in terms of the symmetry-reduced densitized triad components $(p_b, p_c)$ (with fiducial length $L_0 = 1$) as
+\begin{equation}
+  a_x(t) = \frac{|p_b|}{\sqrt{|p_c|}}, \qquad a_\theta(t) = \sqrt{|p_c|}, \qquad V(t) = 4\pi\, p_b \sqrt{p_c}.
+  \label{eq:scale_factors}
+\end{equation}
+The directional Hubble rates are $H_\theta = \dot{a}_\theta/a_\theta = \dot{p}_c / (2p_c)$ and $H_x = \dot{a}_x/a_x = \dot{p}_b/p_b - H_\theta$, yielding the volume expansion scalar $\theta = H_x + 2H_\theta = 3H_{\mathrm{mean}}$ and anisotropic shear scalar $\sigma^2 = \frac{1}{3}(H_x - H_\theta)^2$. The canonical gravitational variables $(b, p_b)$ and $(c, p_c)$ satisfy $\{b, p_b\} = G\gamma$ and $\{c, p_c\} = 2G\gamma$, while the minimally coupled inflaton satisfies $\{\phi, p_\phi\} = 1$ \cite{Joe2015}.
+
+\subsection{Polymerized Effective Hamiltonian and Inflaton Coupling}
+Replacing the classical connection components $(b, c)$ by their holonomy equivalents $s_b \equiv \sin(\delta_b b)/\delta_b$ and $s_c \equiv \sin(\delta_c c)/\delta_c$, the total effective Hamiltonian constraint $C_H = H_{\mathrm{grav}}^{\mathrm{eff}} + H_\phi \approx 0$ is
+\begin{equation}
+  C_H = -\frac{1}{2G\gamma^2}\left[2\,s_b s_c \sqrt{p_c} + \left(s_b^2 + \gamma^2\right)\frac{p_b}{\sqrt{p_c}}\right] + \frac{p_\phi^2}{2V} + V\,V_{\mathrm{pot}}(\phi) = 0.
+  \label{eq:eff_hamiltonian}
+\end{equation}
+We compare two polymerization prescriptions:
+\begin{itemize}
+  \item \textbf{Improved dynamics ($\bar{\mu}$-scheme)} \cite{Joe2015}: Holonomy edge lengths shrink dynamically so physical loop areas equal $\Delta$:
+  \begin{equation}
+    \delta_b(p_c) = \sqrt{\frac{\Delta}{p_c}}, \qquad \delta_c(p_b, p_c) = \frac{\sqrt{\Delta\, p_c}}{p_b}.
+    \label{eq:mubar}
+  \end{equation}
+  \item \textbf{Bounce-matched constant-$\delta$ ($\mu_0$/AOS-like) scheme}: $\delta_b = \delta_{b,0}$ and $\delta_c = \delta_{c,0}$ are held constant along each trajectory at the bounce values of Eq.~\eqref{eq:mubar}, enabling an apples-to-apples comparison from identical bounce initial data.
+\end{itemize}
+For the inflationary sector, we adopt the Starobinsky ($R^2$) Einstein-frame plateau potential \cite{Starobinsky1980},
+\begin{equation}
+  V_{\mathrm{pot}}(\phi) = \frac{3}{4} M_{\mathrm{staro}}^2 M_{\mathrm{Pl}}^2 \left(1 - e^{-\sqrt{2/3}\,\phi/M_{\mathrm{Pl}}}\right)^2,
+  \label{eq:starobinsky}
+\end{equation}
+with $M_{\mathrm{staro}} = 1.22872 \times 10^{-5}\,M_{\mathrm{Pl}}$ ($2.45094 \times 10^{-6}$ in $G=1$ units) calibrated to the Planck 2018 scalar amplitude, alongside a quadratic baseline $V_{\mathrm{quad}}(\phi) = \frac{1}{2}m^2\phi^2$ ($m = 5 \times 10^{-3}$).
+
+\subsection{Exact Coupled Hamilton's Equations}
+The six dynamical ODEs follow directly from $\dot{q}_i = \{q_i, C_H\}$, including all chain-rule terms $\partial \delta_b / \partial p_c = -\delta_b/(2p_c)$, $\partial \delta_c / \partial p_b = -\delta_c/p_b$, and $\partial \delta_c / \partial p_c = \delta_c/(2p_c)$ in the $\bar{\mu}$-scheme:
+\begin{align}
+  \dot{b} &= G\gamma\left(\frac{\partial H_{\mathrm{grav}}^{\mathrm{eff}}}{\partial p_b} - P_\phi \frac{V}{p_b}\right), &
+  \dot{p}_b &= \frac{1}{\gamma}\cos(\delta_b b)\left(s_c \sqrt{p_c} + s_b \frac{p_b}{\sqrt{p_c}}\right), \label{eq:eom_b}\\
+  \dot{c} &= 2G\gamma\left(\frac{\partial H_{\mathrm{grav}}^{\mathrm{eff}}}{\partial p_c} - P_\phi \frac{V}{2p_c}\right), &
+  \dot{p}_c &= \frac{2}{\gamma}\cos(\delta_c c)\,s_b \sqrt{p_c}, \label{eq:eom_c}\\
+  \dot{\phi} &= \frac{p_\phi}{V}, &
+  \dot{p}_\phi &= -V\,\frac{dV_{\mathrm{pot}}}{d\phi}, \label{eq:eom_phi}
+\end{align}
+where $P_\phi = \frac{p_\phi^2}{2V^2} - V_{\mathrm{pot}}(\phi)$ is the inflaton pressure. Small-angle polymer derivatives $(\delta x\cos(\delta x) - \sin(\delta x))/\delta^2$ are evaluated via an eighth-order Taylor expansion for $|\delta x| < 10^{-4}$ to eliminate catastrophic cancellation during late-time slow roll.
+
+\section{Numerical Verification and Bounce Dynamics}
+Initial data are imposed at the quantum bounce ($t = 0$) with $p_{b0} = p_{c0} = 10^{10}$, $\delta_b b_0 = \frac{\pi}{2} + \Delta(\delta b)_0$, and $\delta_c c_0 = \frac{\pi}{2} - \Delta(\delta b)_0$, solving Eq.~\eqref{eq:eff_hamiltonian} algebraically for $p_{\phi 0}$ so $C_H(0) = 0$ to machine precision. Analytic right-hand sides agree with scaled central finite differences to $\le 2.32 \times 10^{-10}$ across both potentials and prescriptions. Integration with eighth-order Dormand--Prince (\texttt{DOP853}, $\text{rtol}=10^{-10}$, $\text{atol}=10^{-12}$) terminates cleanly at the end of inflation ($\epsilon_H = -\dot{H}_{\mathrm{mean}}/H_{\mathrm{mean}}^2 = 1$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_bounce_dynamics.png}
+  \caption{Quantum bounce dynamics for the fiducial Starobinsky trajectory ($\Delta(\delta b)_0 = 0.35\text{ rad}$, $\phi_0 = -6.8\,M_{\mathrm{Pl}}$) in the $\bar{\mu}$ and bounce-matched constant-$\delta$ prescriptions. \textbf{Left:} Directional Hubble rates $H_x, H_\theta$ and mean Hubble rate $H_{\mathrm{mean}}$ smoothly cross zero through the bounce. \textbf{Right:} Both matter density $\rho/\rho_c$ and shear scalar $\sigma^2$ remain strictly bounded.}
+  \label{fig:bounce}
+\end{figure}
+
+As shown in Figure~\ref{fig:bounce}, both prescriptions produce nearly identical, smooth, non-singular bounces at $t \approx 0$: in $\bar{\mu}$, the energy density peaks at $\rho_{\max}/\rho_c = 0.892$ with peak shear $\sigma^2_{\max} = 1.975\,t_{\mathrm{Pl}}^{-2}$; in constant-$\delta$, $\rho_{\max}/\rho_c = 0.902$ with $\sigma^2_{\max} = 1.915\,t_{\mathrm{Pl}}^{-2}$. Increasing initial anisotropy shift $\Delta(\delta b)_0$ lowers $\rho_{\max}/\rho_c$ (from $1.000$ at $0\text{ rad}$ down to $0.558$ at $0.75\text{ rad}$ in $\bar{\mu}$) because anisotropic shear shares the bounded curvature budget at the bounce.
+
+\section{Local Isotropization vs. Late-Time Holonomy Breakdown}
+The critical divergence between prescriptions emerges \emph{after} the bounce, once the inflaton potential begins driving accelerated expansion (Figure~\ref{fig:breakdown} and Table~\ref{tab:sweep}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_isotropization_breakdown.png}
+  \caption{Post-bounce evolution of dimensionless shear $\sigma^2/(3H^2)$ and 2-sphere spatial curvature $|\Omega_K| = (p_c H^2)^{-1}$. Under $\bar{\mu}$, shear decays exponentially below $10^{-31}$ and $|\Omega_K| \to 4.9 \times 10^{-67}$ over $72.94$ inflationary e-folds. Under constant-$\delta$, holonomy re-entry at $t \approx 7.68 \times 10^6\,t_{\mathrm{Pl}}$ triggers violent quantum oscillations, shear rebound ($\to 0.392$), and premature inflationary cutoff at $8.84$ e-folds.}
+  \label{fig:breakdown}
+\end{figure}
+
+\takeaway{Key Finding}{In an inflaton-coupled Kantowski--Sachs interior, trajectory-constant polymerization ($\delta_b, \delta_c = \mathrm{const}$) fails to sustain a viable inflationary baby universe. As $p_b, p_c$ grow exponentially, the connection components $b \propto H \sqrt{p_c}$ and $c \propto H p_b / \sqrt{p_c}$ grow with the triads; fixed $(\delta_b, \delta_c)$ therefore force $\delta_b b, \delta_c c \to \pi/2$ at sub-Planckian curvature, re-triggering unphysical quantum bounces and halting inflation at $N_{\mathrm{inf}} \approx 8.6$--$8.9$ e-folds.}
+
+By contrast, in the $\bar{\mu}$-scheme, $\delta_b b \propto H\sqrt{\Delta}$ and $\delta_c c \propto H\sqrt{\Delta}$ depend purely on the physical Hubble rate rather than the growing triads. Consequently, holonomy corrections vanish smoothly after the bounce, shear drops below $10^{-4}$ at $t_{\mathrm{iso}} = 1.10 \times 10^6\,t_{\mathrm{Pl}}$ and below $10^{-8}$ at $2.35 \times 10^6\,t_{\mathrm{Pl}}$, and the local patch becomes observationally indistinguishable from spatially flat FLRW ($|\Omega_K|_{\mathrm{end}} = 4.94 \times 10^{-67}$) without invoking unverified global topology change.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Anisotropy sweep at fiducial $\phi_0 = -6.8\,M_{\mathrm{Pl}}$ ($M_{\mathrm{staro}} = 1.22872 \times 10^{-5}\,M_{\mathrm{Pl}}$) comparing $\bar{\mu}$ and bounce-matched constant-$\delta$ prescriptions. Every run conserves $|C_H|/H_{\phi,\max} < 7 \times 10^{-11}$.}
+  \label{tab:sweep}
+  \resizebox{\linewidth}{!}{%
+  \begin{tabular}{cccccccccc}
+    \toprule
+    & \multicolumn{4}{c}{\textbf{Improved Dynamics ($\bar{\mu}$-scheme)}} & \multicolumn{4}{c}{\textbf{Constant-$\delta$ ($\mu_0$/AOS-like)}} \\
+    \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+    $\Delta(\delta b)_0$ [rad] & $\rho_{\max}/\rho_c$ & $\sigma^2_{\max}$ & $N_{\mathrm{inf}}$ & $\max|C_H|/H_{\phi}$ & $\rho_{\max}/\rho_c$ & $\sigma^2_{\max}$ & $N_{\mathrm{inf}}$ & $\sigma^2/(3H^2)|_{\mathrm{end}}$ \\
+    \midrule
+    0.000 & 1.000 & $6.2 \times 10^{-19}$ & 94.19 & $2.7 \times 10^{-12}$ & 1.000 & $9.7 \times 10^{-11}$ & 8.95 & $2.5 \times 10^{-6}$ \\
+    0.125 & 0.984 & 0.280 & 93.11 & $5.7 \times 10^{-13}$ & 0.987 & 0.280 & 8.94 & 0.104 \\
+    0.250 & 0.945 & 1.073 & 84.53 & $6.8 \times 10^{-13}$ & 0.947 & 1.055 & 8.87 & 0.323 \\
+    0.350 & 0.892 & 1.975 & 72.94 & $5.7 \times 10^{-14}$ & 0.902 & 1.915 & 8.84 & 0.392 \\
+    0.375 & 0.877 & 2.209 & 69.54 & $7.5 \times 10^{-13}$ & 0.888 & 2.146 & 8.84 & 0.153 \\
+    0.500 & 0.785 & 3.512 & 50.50 & $4.3 \times 10^{-12}$ & 0.806 & 3.290 & 8.76 & 0.195 \\
+    0.625 & 0.679 & 4.645 & 31.29 & $6.2 \times 10^{-13}$ & 0.715 & 4.252 & 8.68 & 0.362 \\
+    0.750 & 0.558 & 5.464 & 15.67 & $1.1 \times 10^{-11}$ & 0.613 & 4.833 & 8.60 & 0.443 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\section{Phase-Space Viability for 60+ e-Folds}
+To quantify how bounce shear constrains cosmological viability, we evaluate a $7 \times 7$ grid (49 full trajectories; max relative constraint violation $1.36 \times 10^{-11}$) spanning $\Delta(\delta b)_0 \in [0, 0.75]\text{ rad}$ and $\phi_0/M_{\mathrm{Pl}} \in [-7.6, -6.4]$ (Figure~\ref{fig:phasespace}). Because larger bounce shear increases Hubble friction during the kinetic-dominated pre-inflationary phase, it drains the inflaton's kinetic climb up the Starobinsky plateau and reduces $N_{\mathrm{inf}}$. At $\phi_0 = -6.8\,M_{\mathrm{Pl}}$, achieving $N_{\mathrm{inf}} \ge 60$ requires $\Delta(\delta b)_0 \lesssim 0.43\text{ rad}$, while pushing $\phi_0$ to $-6.4\,M_{\mathrm{Pl}}$ expands the viable window to $\Delta(\delta b)_0 \lesssim 0.55\text{ rad}$ (reaching $N_{\mathrm{inf}} = 131.37$ at zero shear).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_phase_space_60efolds.png}
+  \caption{\textbf{Left:} Two-dimensional phase-space map of Starobinsky inflationary e-folds $N_{\mathrm{inf}}(\Delta(\delta b)_0, \phi_0)$ in the $\bar{\mu}$-scheme across 49 verified trajectories, highlighting the $N_{\mathrm{inf}} = 60$ viability contour. \textbf{Right:} 1D slice at $\phi_0 = -6.8\,M_{\mathrm{Pl}}$ contrasting $\bar{\mu}$ ($94.2 \to 15.7$ e-folds) against constant-$\delta$, which remains trapped below $9$ e-folds.}
+  \label{fig:phasespace}
+\end{figure}
+
+\section{Mukhanov--Sasaki Perturbations and Planck 2018 Comparison}
+Once the fiducial $\bar{\mu}$ background ($N_{\mathrm{inf}} = 72.94$) isotropizes below $\sigma^2/(3H^2) < 10^{-8}$, scalar and tensor perturbations decouple and obey the exact FLRW mode equations on the numerically integrated background $a(t) = (V(t)/4\pi)^{1/3}$:
+\begin{equation}
+  \ddot{\mathcal{R}}_k + \left(H + \frac{2\dot{z}}{z}\right)\dot{\mathcal{R}}_k + \frac{k^2}{a^2}\mathcal{R}_k = 0, \qquad
+  \ddot{h}_k + 3H\dot{h}_k + \frac{k^2}{a^2}h_k = 0,
+  \label{eq:ms_modes}
+\end{equation}
+where $z = a\dot{\phi}/H$. We integrate 37 logarithmically spaced comoving wavenumbers spanning $k/k_* \in [10^{-2}, 10^2]$ around the pivot scale $k_* = 9.842 \times 10^8$ exiting the horizon at $N_* = 55$ e-folds before the end of inflation, initializing each mode in the Bunch--Davies vacuum deep inside the horizon ($k/(aH) = 50$) and evolving until super-horizon freeze-out ($k/(aH) = 10^{-2}$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_mukhanov_sasaki_planck.png}
+  \caption{\textbf{Left:} Numerically integrated primordial scalar power spectrum $P_{\mathcal{R}}(k) = \frac{k^3}{2\pi^2}|\mathcal{R}_k|^2$ across 37 modes compared against the Planck 2018 $1\sigma$ spectral-tilt band ($A_s = 2.10 \times 10^{-9}$, $n_s = 0.9649 \pm 0.0042$). \textbf{Right:} Predicted $(n_s, r)$ location of our $\bar{\mu}$ Starobinsky bounce model ($N_* = 55$: $n_s = 0.9649, r = 0.00355$) compared against Planck 2018 + BK18 contours and the ruled-out quadratic $\frac{1}{2}m^2\phi^2$ baseline ($r = 0.145$).}
+  \label{fig:ms_planck}
+\end{figure}
+
+Figure~\ref{fig:ms_planck} summarizes the extracted cosmological observables at $N_* = 55$:
+\begin{equation}
+  A_s(k_*) = 2.1000 \times 10^{-9}, \qquad n_s(k_*) = 0.96489, \qquad \alpha_s = -6.21 \times 10^{-4}, \qquad r(k_*) = 0.00355.
+  \label{eq:ms_results}
+\end{equation}
+These values sit squarely at the center of the Planck 2018 TT,TE,EE+lowE+lensing constraints ($n_s = 0.9649 \pm 0.0042$, $A_s \approx 2.10 \times 10^{-9}$, and $r < 0.036$ with BICEP/Keck) \cite{Planck2018VI,Planck2018X}, whereas the quadratic $\frac{1}{2}m^2\phi^2$ baseline ($r = 0.145$) is decisively excluded.
+
+\section{Discussion, Limitations, and Outlook}
+By coupling a Starobinsky inflaton directly to the effective LQG Kantowski--Sachs Hamiltonian and enforcing exact constraint conservation, we resolve the major conceptual inconsistencies of heuristic black-hole cosmogenesis models. Three open directions remain for future work:
+\begin{enumerate}
+  \item \textbf{Pre-bounce anisotropic mode coupling:} Our perturbation integration begins after $\sigma^2/(3H^2) < 10^{-8}$ (relevant for $N_* = 55$ inside a $72.94$-e-fold run). For marginal trajectories near the $N_{\mathrm{inf}} \approx 60$ boundary, ultra-large-scale CMB modes ($k \lesssim 10^{-3}\text{ Mpc}^{-1}$) feel pre-bounce shear and LQG curvature directly, requiring coupled anisotropic scalar--tensor perturbation equations \cite{Agullo2013}.
+  \item \textbf{Horizon matching to an exterior black hole:} While the $\bar{\mu}$-scheme excels during post-bounce inflation, it is known to introduce non-negligible quantum effects near the classical event horizon for small black holes \cite{Joe2015,Ashtekar2018PRD}. Constructing a hybrid or covariant prescription that behaves like AOS near the horizon and like $\bar{\mu}$ during post-bounce inflation is a compelling open problem.
+  \item \textbf{Backreaction and reheating:} Extending the single-field minisuperspace evolution to include perturbative backreaction and post-inflationary reheating would determine the exact pivot e-fold number $N_*$ and primordial gravitational-wave spectrum.
+\end{enumerate}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
